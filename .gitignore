@@ -1,0 +1,14 @@
+node_modules/
+data.db
+data.db-shm
+data.db-wal
+
+# 备份垃圾（拆分/改库时的临时备份）
+*.bak
+*.bak-*
+
+# 会话隐私（含登录 sid，绝不能进仓库）
+cookies.txt
+
+# IDE 个人配置
+.idea/

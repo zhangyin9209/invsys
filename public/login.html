@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>登录 · 贸易业务管理系统</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="login-wrap">
+  <form class="login-card" id="loginForm">
+    <h1>贸易业务管理系统</h1>
+    <p class="sub">v0.1 学习版 · 平台管理</p>
+
+    <div class="field">
+      <label>登录账号</label>
+      <input name="username" value="admin" autocomplete="username">
+    </div>
+    <div class="field">
+      <label>密码</label>
+      <input name="password" type="password" value="123456" autocomplete="current-password">
+    </div>
+
+    <div class="err" id="err"></div>
+    <button class="btn btn-primary btn-block" type="submit">登 录</button>
+    <p class="tip">初始账号 admin / 123456</p>
+  </form>
+</div>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const err = document.getElementById('err');
+  err.textContent = '';
+  const fd = new FormData(e.target);
+  const res = await fetch('/api/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: fd.get('username'), password: fd.get('password') }),
+  });
+  const data = await res.json();
+  if (res.ok) { location.href = '/index.html'; }
+  else { err.textContent = data.error || '登录失败'; }
+});
+</script>
+</body>
+</html>

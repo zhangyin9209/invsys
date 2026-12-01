@@ -1,0 +1,25 @@
+%% ============================================================
+%% M3 表结构 ER 关系图（Mermaid erDiagram 语法）
+%%
+%% 用途：本项目没有外键约束，Navicat 的「ER 图视图」画不出连线。
+%%       这张图用「关系定义」的方式把关系表达出来，作为设计文档。
+%%
+%% 查看方式（任选）：
+%%   1) 打开 https://mermaid.live ，把本文件内容整段粘进去
+%%   2) 打开 https://dbdiagram.io ——不支持 mermaid 语法，需改写为 DBML
+%%   3) 在 Navicat「模型」里手动拖线，保存为 m3.nmd
+%%
+%% 说明：t_files 未出现在图里，它用 biz_type + biz_id 做多态关联
+%%       （一张附件表同时挂合同和入库单），无法表达为外键，属有意设计。
+%% ============================================================
+
+erDiagram
+  t_partner ||--o{ t_buy_contract : "供应商"
+  t_buy_contract ||--|{ t_buy_contract_detail : "合同明细行"
+  t_buy_contract ||--o{ t_input : "按合同收货"
+  t_input ||--|{ t_input_detail : "入库明细行"
+  t_buy_contract_detail ||--o{ t_input_detail : "精确对应合同行"
+  t_material ||--o{ t_buy_contract_detail : "物资"
+  t_material ||--o{ t_stock : "物资"
+  t_warehouse ||--o{ t_stock : "仓库"
+  t_warehouse ||--o{ t_input_detail : "入哪个仓"

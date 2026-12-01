@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>贸易业务管理系统</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="layout">
+  <!-- 左侧菜单：这一块以后会从数据库读出来，按角色动态显示 -->
+  <aside class="sidebar">
+    <div class="brand">贸易业务管理系统<span>v0.1 · 学习版</span></div>
+    <div class="nav-group">总览</div>
+    <div class="nav-item" data-view="dashboard">管理看板</div>
+    <div class="nav-group">平台管理</div>
+    <div class="nav-item" data-view="org">组织管理</div>
+    <div class="nav-item" data-view="user">用户管理</div>
+    <div class="nav-item" data-view="role">角色管理</div>
+    <div class="nav-group">基础数据</div>
+    <div class="nav-item" data-view="category">物资分类</div>
+    <div class="nav-item" data-view="material">物资明细</div>
+    <div class="nav-item" data-view="partner">客商列表</div>
+    <div class="nav-item" data-view="warehouse">仓库管理</div>
+    <div class="nav-group">业务管理（待开发）</div>
+    <div class="nav-item disabled">采购合同 / 入库 / 结算</div>
+    <div class="nav-item disabled">销售合同 / 出库 / 结算</div>
+    <div class="nav-group">账务与报表（待开发）</div>
+    <div class="nav-item disabled">成本利润核算</div>
+    <div class="nav-item disabled">库存与合同报表</div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div id="crumb" class="muted">管理看板</div>
+      <div class="who">
+        <span id="who"></span>
+        <button class="btn-link" id="logout" style="margin-left:10px">退出</button>
+      </div>
+    </div>
+    <div class="content" id="view"></div>
+  </div>
+</div>
+
+<div id="modalRoot"></div>
+<script src="/app.js"></script>
+</body>
+</html>
