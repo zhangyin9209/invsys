@@ -10,5 +10,8 @@ data.db-wal
 # 会话隐私（含登录 sid，绝不能进仓库）
 cookies.txt
 
+# API 密钥（环境变量文件，绝不能进仓库）
+.env
+
 # IDE 个人配置
 .idea/
